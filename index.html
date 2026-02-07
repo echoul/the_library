@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Archivo Central</title>
+</head>
+<body>
+
+<h1>ARCHIVO CENTRAL</h1>
+<p>Introduzca palabra clave:</p>
+
+<input type="text" id="search">
+<button onclick="buscar()">BUSCAR</button>
+
+<ul id="resultados"></ul>
+
+<script>
+const archivos = [
+  {
+    titulo: "CASO 001 – DESAPARICIÓN",
+    keywords: ["desaparicion", "caso 001", "valencia"],
+    link: "records/caso_001.html"
+  },
+  {
+    titulo: "SUJETO X17",
+    keywords: ["x17", "sujeto", "experimental"],
+    link: "records/sujeto_x17.html"
+  }
+];
+
+function buscar() {
+  const query = document.getElementById("search").value.toLowerCase();
+  const resultados = document.getElementById("resultados");
+  resultados.innerHTML = "";
+
+  archivos.forEach(a => {
+    if (a.keywords.some(k => query.includes(k))) {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = a.link;
+      link.textContent = a.titulo;
+      li.appendChild(link);
+      resultados.appendChild(li);
+    }
+  });
+}
+</script>
+
+</body>
+</html>
